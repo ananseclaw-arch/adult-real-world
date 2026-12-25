@@ -1,5 +1,5 @@
 # Later features: the switch, and where each one plugs in
-Stage 2 (this app only): `crime` and `police`, see their rows.
+Stage 2 (this app only): `crime` and `police`; stage 3 (this app only): `clubs` and `partner`. See their rows.
 `gps`, `money`, `bikes`, `night` and `interiors` are built and on (job 1224-2139): rules in `rw_more_sim.js`, drawing and screens in `rw_more.js`, prices and words in each app's `rw_pack.js`. The house picture is baked by `tools/realworld/build_house.js` (this app's own style: `own/house/house.bin`). The switches still at `0` have nothing behind them. Code asks `RW.on("police")`.
 
 Two kinds of code:
@@ -18,5 +18,7 @@ Rows for the built switches are kept as a map of where they hook in.
 | `dealership` | this app | Own file: a yard like the ones in `YARDS` (`rw_sim.js`), a sheet with `RWUI.openSheet`, stock from `RW_CAR_ORDER`. Needs `money` |
 | `crime` | this app | **Built, on** (job 1224-2328). Weapons, fights, robberies, the gun shop, the bank. Rules `own/rw_crime_sim.js`, drawing and buttons `own/rw_crime.js`, words and prices `crime` in `own/rw_pack.js`, pictures of the officers `own/art/`. 0 = none of it runs |
 | `police` | this app | **Built, on** (job 1224-2328). Stars, chases, roadblocks, arrest. Needs `crime`. 0 = weapons and robberies without police |
+| `clubs` | this app | **Built, on** (job 1225-0349). Two night clubs, a restaurant, a cinema, the beach and the lookout; drinks, taxi, dance game, own music. Rules `own/rw_night_sim.js`, rooms, light and music `own/rw_night_draw.js`, buttons `own/rw_night.js`, words and prices `own/rw_night_words.js`. 0 = none of stage 3 runs |
+| `partner` | this app | **Built, on** (job 1225-0349). The phone, the three women, dates, trust, moving in, the ending. Needs `clubs`. 0 = clubs without the story |
 
-Kids Real World has its own list with only `gps`, `money`, `bikes`, `night`, `interiors` and `cockpit`. The three this-app-only names (`dealership`, `crime`, `police`) are not in it, on purpose.
+Kids Real World has its own list with only `gps`, `money`, `bikes`, `night`, `interiors` and `cockpit`. The five this-app-only names (`dealership`, `crime`, `police`, `clubs`, `partner`) are not in it, on purpose.

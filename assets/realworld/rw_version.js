@@ -10,6 +10,6 @@
 (function(G){
 const V={id:"adult",name:"Adult Real World",def:{dh:1,wheel:true,real:true},tasks:{tasks:1,adv:0,explore:1,places:0,driver:0,rewards:1,wash:1,stickers:0},
  fall:1,
- on:{gps:1,money:1,bikes:1,night:1,interiors:1,dealership:0,police:1,crime:1,cockpit:0},files:["rw_crime_sim.js","rw_crime.js"],leave:0,resume:1,clearPins:1};
+ on:{gps:1,money:1,bikes:1,night:1,interiors:1,dealership:0,police:1,crime:1,cockpit:0,clubs:1,partner:1},files:["rw_crime_sim.js","rw_crime.js","rw_night_words.js","rw_night_sim.js","rw_night_draw.js","rw_night.js"],leave:0,resume:1,clearPins:1};
 G.RW_VER=V;if(typeof module!=="undefined")module.exports=V;
 })(typeof window!=="undefined"?window:globalThis);

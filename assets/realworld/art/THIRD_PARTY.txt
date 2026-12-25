@@ -1,4 +1,6 @@
 Officers (rw_crime.js: c1, c2, c3, gd, pc): made from the same library.
+Three women and the dances (rw_night.js: w1, w2, w3, nt): made from the same library, one hair colour changed.
+sunbird.m4a and depot.m4a: our own music, made by our own code. No samples.
 People and their movements: Microsoft Rocketbox Avatar Library, https://github.com/microsoft/Microsoft-Rocketbox
 Changed for this game: 22 bones, three levels of detail, smaller pictures, folds baked in, some skin tones and one haircut changed, clips trimmed to loops.
 

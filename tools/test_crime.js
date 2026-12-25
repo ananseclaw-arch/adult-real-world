@@ -2,7 +2,7 @@
 const T=require("./crime_run.js"),{K,R}=T,PK=require("../assets/realworld/rw_pack.js"),V=require("../assets/realworld/rw_version.js"),X=PK.crime,dt=T.dt,h=Math.hypot;let n=0,bad=0;
 const ok=(c,t,v)=>{n++;if(!c){bad++;console.log("FAIL "+t+(v===undefined?"":" :: "+JSON.stringify(v).slice(0,300)));}},J=o=>JSON.parse(JSON.stringify(o)),idle={mx:0,mz:0};
 const at=(S,p,u,v,yaw)=>{const q=p.at(u,v);S.mode="walk";S.walk=R.newWalker(q[0],q[1],yaw==null?p.yaw:yaw);S.C._x=null;},run=(S,sec,f)=>{for(let i=0;i<sec/dt;i++)T.tick(S,(f&&f(i))||idle);};
-ok(V.on.crime===1&&V.on.police===1&&V.on.dealership===0&&V.on.cockpit===0,"switches: this stage on, later stages off",V.on);
+ok(V.on.crime===1&&V.on.police===1&&V.on.dealership===0&&V.on.cockpit===0,"switches: crime and police on, unbuilt ones off",V.on);
 {// ---------- places ----------
  const S=T.fresh(3),W=S.W;ok(W.cr.length===7&&W.cr.filter(p=>p.kind==="shop").length===4,"a bank, a gun shop, four shops, a police station");
  for(const p of W.cr){const f=p.at(0,-4);ok(R.surfaceAt(W,...p.road)==="road",p.id+" stands at a road");ok(!R.blockedAt(W,f[0],f[1],0.35),p.id+": the pavement in front is free");if(p.kind!=="station"){for(let v=-2;v<4;v+=0.25)if(R.blockedAt(W,...p.at(0,v),0.35)){ok(false,p.id+" doorway blocked at "+v);break;}for(const q of[p.stand,...(p.marks||[]),p.vault].filter(Boolean))ok(!R.blockedAt(W,...p.at(q[0],q[1]),0.3),p.id+" spot can be reached",q);}
