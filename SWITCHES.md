@@ -15,10 +15,11 @@ Rows for the built switches are kept as a map of where they hook in.
 | `night` | both | `lifeInit` / `lifeStep` / `wxAuto` in `rw_sim.js` already fade to dusk (`L.dusk` 0 to 1); the lamps and windows follow it in `rw_life.js`. Add a darker step and a "hold the time" setting there |
 | `interiors` | both | A new `S.mode` next to `"drive"` and `"walk"`: `RW.getOut` / `RW.getIn` and `tick` in `rw.js`; walls from `W.addBox`; doors as new places in `RW_MAP.pois` |
 | `cockpit` | both | A fourth view in the `rwCam` list (`rw_ui.js`) and in the camera part of `rw.js` that already knows `"hood"` |
-| `dealership` | this app | Own file: a yard like the ones in `YARDS` (`rw_sim.js`), a sheet with `RWUI.openSheet`, stock from `RW_CAR_ORDER`. Needs `money` |
+| `dealership` | this app | Stage 4 (job 1225-0917). `rw_deal_sim.js` (rules, no drawing), `rw_deal_words.js`, `rw_deal_draw.js` (the place), `rw_deal.js` (cars, people, talks, test drives, office), pictures in `own/deal/`. Needs `money`, `gps` and the drawing pen of `town`. Save: `P.rw.dl`. 0 = the plot on 6 West Avenue stays empty grass |
+| `town` | both | Stage 4, shared files `rw_town_sim.js`, `rw_town_art.js`, `rw_town.js`, pictures in `town/`. Names, prices and words: `town` in each app's `rw_pack.js`. Save: `P.rw.tw`. 0 = the land west of 6 West Avenue stays empty |
 | `crime` | this app | **Built, on** (job 1224-2328). Weapons, fights, robberies, the gun shop, the bank. Rules `own/rw_crime_sim.js`, drawing and buttons `own/rw_crime.js`, words and prices `crime` in `own/rw_pack.js`, pictures of the officers `own/art/`. 0 = none of it runs |
 | `police` | this app | **Built, on** (job 1224-2328). Stars, chases, roadblocks, arrest. Needs `crime`. 0 = weapons and robberies without police |
 | `clubs` | this app | **Built, on** (job 1225-0349). Two night clubs, a restaurant, a cinema, the beach and the lookout; drinks, taxi, dance game, own music. Rules `own/rw_night_sim.js`, rooms, light and music `own/rw_night_draw.js`, buttons `own/rw_night.js`, words and prices `own/rw_night_words.js`. 0 = none of stage 3 runs |
 | `partner` | this app | **Built, on** (job 1225-0349). The phone, the three women, dates, trust, moving in, the ending. Needs `clubs`. 0 = clubs without the story |
 
-Kids Real World has its own list with only `gps`, `money`, `bikes`, `night`, `interiors` and `cockpit`. The five this-app-only names (`dealership`, `crime`, `police`, `clubs`, `partner`) are not in it, on purpose.
+Kids Real World has its own list with only `gps`, `money`, `bikes`, `night`, `interiors`, `town` and `cockpit`. The five this-app-only names (`dealership`, `crime`, `police`, `clubs`, `partner`) are not in it, on purpose.

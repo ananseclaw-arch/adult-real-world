@@ -80,6 +80,8 @@ K.vault=function(W,p,open){if(open){if(p.door){R.rmStatic(W,p.door);p.door=null;
 
 /* ================= seeing and hitting: a straight line against the walls ================= */
 let QS=5e8;const SEE=t=>t==="bld"||t==="lm"||t==="b"||t==="cr_cr"||t==="wall",ANY=()=>true;
+/* can he see an officer or a police car right now? (then the screen does not say "Out of sight") */
+K.inView=(C,W,me)=>C.cars.some(c=>hyp(c.x-me.x,c.z-me.z)<80&&sees(W,c.x,c.z,me.x,me.z))||C.A.some(a=>a.role==="cop"&&a.hp>0&&hyp(a.x-me.x,a.z-me.z)<80&&sees(W,a.x,a.z,me.x,me.z));
 const line=K.line=function(W,ax,az,bx,bz,r,f){const dx=bx-ax,dz=bz-az,L=hyp(dx,dz);if(L<0.01)return 1;const n=Math.ceil(L/60);let best=1;
  for(let i=0;i<n&&best===1;i++){const x0=ax+dx*i/n,z0=az+dz*i/n,x1=ax+dx*(i+1)/n,z1=az+dz*(i+1)/n;for(const o of W.sh.query(Math.min(x0,x1)-r,Math.min(z0,z1)-r,Math.max(x0,x1)+r,Math.max(z0,z1)+r,[],++QS)){if(!f(o.tag))continue;
    if(o.t===1){const t=clamp(((o.x-ax)*dx+(o.z-az)*dz)/(L*L),0,1),d=hyp(ax+dx*t-o.x,az+dz*t-o.z);if(d<o.r+r)best=Math.min(best,Math.max(0,t-Math.sqrt((o.r+r)*(o.r+r)-d*d)/L));continue;}

@@ -1,7 +1,7 @@
 /* test_night.js - the clubs and the girlfriend story, played in the real city without a browser. node tools/test_night.js [stories]   (run tools/build.sh first) */
 const A=__dirname+"/../assets/realworld/",M=require(A+"rw_map.js"),R=require(A+"rw_sim.js"),MS=require(A+"rw_more_sim.js"),K=require(A+"rw_crime_sim.js"),X=require(A+"rw_night_words.js"),N=require(A+"rw_night_sim.js"),V=require(A+"rw_version.js");
 let n=0,bad=0;const ok=(c,t,v)=>{n++;if(!c){bad++;console.log("FAIL "+t+(v===undefined?"":" :: "+JSON.stringify(v).slice(0,400)));}},J=o=>JSON.parse(JSON.stringify(o)),h=Math.hypot,IDS=N.IDS;
-ok(V.on.clubs===1&&V.on.partner===1&&V.on.dealership===0&&V.on.cockpit===0,"switches: this stage on, later stages off",V.on);
+ok(V.on.clubs===1&&V.on.partner===1&&V.on.dealership===1&&V.on.cockpit===0,"switches: this stage on, later stages off",V.on);
 MS.on&&MS.on(()=>1);if(!R.LOTS)R.LOTS=[];R.LOTS=R.LOTS.filter(f=>f!==K.plots&&f!==N.plots).concat([W=>K.plots(W),W=>N.plots(W)]);const W=R.world(M,{lots:1,wash:1}),NT=W.nt;
 /* ---------- walking about: flood fill on a 0.25 m grid with a man's width ---------- */
 function reach(from,to,box){const q=[from],seen=new Set(),k=(x,z)=>Math.round(x*4)+","+Math.round(z*4);seen.add(k(...from));for(let i=0;i<q.length&&i<90000;i++){const[x,z]=q[i];if(h(x-to[0],z-to[1])<0.45)return true;for(const[a,b]of[[.25,0],[-.25,0],[0,.25],[0,-.25]]){const c=[x+a,z+b],e=k(...c);if(seen.has(e)||c[0]<box[0]||c[0]>box[2]||c[1]<box[1]||c[1]>box[3])continue;seen.add(e);if(!R.blockedAt(W,c[0],c[1],0.3))q.push(c);}}return false;}
