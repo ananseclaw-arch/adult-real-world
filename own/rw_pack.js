@@ -45,6 +45,19 @@ const money={unit:"",sign:"$",start:5000,star:150,pay:{taxi:450,delivery:400,res
  paints:[{id:"midnight",name:"Midnight blue",val:"#12233f",cost:500},{id:"bordeaux",name:"Bordeaux",val:"#5a1420",cost:500},{id:"forest",name:"Forest green",val:"#173a2a",cost:500},{id:"sand",name:"Desert sand",val:"#b59c78",cost:650},{id:"signal",name:"Signal orange",val:"#d9560f",cost:650},{id:"silver",name:"Liquid silver",val:"#a9afb5",cost:900}]};
 const more={words:{home:"Home",homeLine:"Your house, through the gate on 6 East Avenue.",showroom:"Car dealership",showLine:"Cars and motorcycles on 6 East Avenue."},kinds:{showroom:"Car dealership"},slept:"Saved. Good morning."};
 const rider={helmet:{cruiser:"#ddd3bd",sport:"#15171c"},suit:{cruiser:"#2a1d16",sport:"#17181c"},pants:{cruiser:"#26364d",sport:"#17181c"}};
-const PK={v:1,TASKS,CHAPTERS:[],LAND:{},OPENS:[],STARS:[],STAR_AIR:[],REWARDS,MILES:[],text,wash,ui,names,money,more,rider,faces:0};
+/* guns, fights, robberies, police (job 1224-2328). Prices are in-game money only. Every name here is made up. */
+const crime={price:{gun:{pistol:900,shotgun:2200,rifle:4800},ammo:{pistol:90,shotgun:120,rifle:220},snack:{snack:15}},
+ places:{bank:["Fable City Bank","Kora Avenue. Have a look around before you plan anything."],arms:["Ridgeline Arms","Weapons and ammunition on Kora Avenue."],shop1:["Night Owl Market","Snacks and drinks on Kora Avenue."],shop2:["Corner Stop","Snacks and drinks on Fable Bay Boulevard."],shop3:["Palm Grocers","Snacks and drinks on 2 West Avenue."],shop4:["Harbour Mart","Snacks and drinks on Harbour Walk Drive."],station:["Police station","1 East Avenue."]},
+ names:{fist:"Fists",pistol:"Sable 9",shotgun:"Brack 12",rifle:"Tarn 30"},about:{pistol:"Pistol. Light and accurate.",shotgun:"Shotgun. Strong up close.",rifle:"Rifle. Fast, long reach."},
+ punch:"Punch",fire:"Fire",aim:"Aim",block:"Block",dodge:"Dodge",reload:"Reload",
+ browse:"See what is for sale",snack:"Buy a snack, #",rob:"Empty the till",robBank:"Empty the counter",look:"Take a look",plan:"Plan the job",go:"Start the job",
+ marks:["The guards and the queue","The vault door","The way out"],marked:"# of 3 seen",ready:"You have seen enough. Plan the job at the bank.",
+ planT:"Plan the bank job",planS:"Pick two people to go in with you. They want their share of the take.",crew:{quick:["Fast crew","Vault open in about 16 seconds. They keep 30%."],cheap:["Cheap crew","Vault open in about 30 seconds. They keep 20%."]},hired:"Hired",hire:"Hire",
+ planCar:"Your car is the way out. Park it facing the road, close to the door.",planGun:"You need a weapon first. Ridgeline Arms sells them.",planGo:"Walk up to the door with your weapon when you are ready.",later:"The bank is on alert. Try again later.",
+ have:"Yours",ammo:"Ammunition",rounds:"# rounds",buy:"Buy",sure:"Buy for #?",short:"# more to go",full:"You cannot carry more",bought:"It is yours",
+ drill:"Opening the vault",till:"Emptying the till",grab:"Bag # of 5",grabGo:"The vault is open. Fill the bags.",leave:"Leave before the police close in.",inGo:"Cover the room. The crew is opening the vault.",
+ hidden:"Out of sight",clear:"You got away",clearLoot:"You got away with #",loot:"# if you get away",call:"Somebody is calling the police",alarm:"The alarm went off",blockade:"Roadblock ahead",brave:"The clerk fights back",safe:"Not here. This is the clinic.",empty:"No ammunition left",stopped:"You left the till",off:"The job is off",done:"Job done. # is yours.",
+ bust:"Arrested",down:"You were knocked out",bustL:"Fine",downL:"Hospital bill",lost:"Takings lost",again:"Carry on",closed:"Closed",full100:"You are not hurt",first:"Hold Aim to steady a weapon. Tap the weapon to change it."};
+const PK={v:1,crime,TASKS,CHAPTERS:[],LAND:{},OPENS:[],STARS:[],STAR_AIR:[],REWARDS,MILES:[],text,wash,ui,names,money,more,rider,faces:0};
 G.RW_PACK=PK;if(typeof module!=="undefined")module.exports=PK;
 })(typeof window!=="undefined"?window:globalThis);

@@ -4,11 +4,12 @@
    on    = features. 1 = on, 0 = not built yet; code asks RW.on("police"). Where each one plugs in: SWITCHES.md.
    fall  = 1: a hard crash on a motorcycle throws the rider off (he gets up again). Without it the bike just stops upright.
    files = extra code only this version has, loaded last. Put it in own/, never in the shared engine.
+   crime = weapons, fights and robberies; police = the wanted level and the chases. police needs crime. Both 0 = the city of stage 1.
    leave = 0: there is no menu behind the city, so the top left button is Pause. resume = 1: remember the place when the app is put away.
    clearPins = 1: job pins on the map step aside for the P, G and W pins (every job is open here from the start, so the map is fuller). */
 (function(G){
 const V={id:"adult",name:"Adult Real World",def:{dh:1,wheel:true,real:true},tasks:{tasks:1,adv:0,explore:1,places:0,driver:0,rewards:1,wash:1,stickers:0},
  fall:1,
- on:{gps:1,money:1,bikes:1,night:1,interiors:1,dealership:0,police:0,cockpit:0},files:[],leave:0,resume:1,clearPins:1};
+ on:{gps:1,money:1,bikes:1,night:1,interiors:1,dealership:0,police:1,crime:1,cockpit:0},files:["rw_crime_sim.js","rw_crime.js"],leave:0,resume:1,clearPins:1};
 G.RW_VER=V;if(typeof module!=="undefined")module.exports=V;
 })(typeof window!=="undefined"?window:globalThis);
