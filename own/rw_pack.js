@@ -58,6 +58,12 @@ const crime={price:{gun:{pistol:900,shotgun:2200,rifle:4800},ammo:{pistol:90,sho
  drill:"Opening the vault",till:"Emptying the till",grab:"Bag # of 5",grabGo:"The vault is open. Fill the bags.",leave:"Leave before the police close in.",inGo:"Cover the room. The crew is opening the vault.",
  hidden:"Out of sight",clear:"You got away",clearLoot:"You got away with #",loot:"# if you get away",call:"Somebody is calling the police",alarm:"The alarm went off",blockade:"Roadblock ahead",brave:"The clerk fights back",safe:"Not here. This is the clinic.",empty:"No ammunition left",stopped:"You left the till",off:"The job is off",done:"Job done. # is yours.",
  bust:"Arrested",down:"You were knocked out",bustL:"Fine",downL:"Hospital bill",lost:"Takings lost",again:"Carry on",closed:"Closed",full100:"You are not hurt",first:"Hold Aim to steady a weapon. Tap the weapon to change it."};
-const PK={v:1,crime,TASKS,CHAPTERS:[],LAND:{},OPENS:[],STARS:[],STAR_AIR:[],REWARDS,MILES:[],text,wash,ui,names,money,more,rider,faces:0};
+/* my city (job 1225-0917): the land west of 6 West Avenue. In-game money only, no loans, nothing is lost while the game is closed. */
+const town={cost:{cottage:800,row:1200,villa:3500,flats:4000,tower:15000,corner:1800,bakery:2000,cafe:2200,market:5000,cinema:7500,wood:100,garden:300,play:400,court:500,lake:1500,fountain:1200,arch:2500,clock:3000,dome:8000,wheel:12000},pay:{corner:40,bakery:45,cafe:50,market:110,cinema:160},back:0.7,
+ words:{name:"West Gate",line:"Your own district on 6 West Avenue. Build it, then drive through it.",build:"Build",
+  tabs:{road:"Roads",home:"Homes",shop:"Shops",park:"Parks",mark:"Sights"},
+  item:{road:"Road",lamp:"Street lights",tree:"Street trees",cottage:"Cottage",row:"Town houses",flats:"Apartments",villa:"Pool villa",tower:"Condo tower",corner:"Corner shop",bakery:"Bakery",cafe:"Cafe",market:"Market hall",cinema:"Cinema",wood:"Trees",garden:"Garden",play:"Playground",court:"Ball court",lake:"Lake",fountain:"Fountain",clock:"Clock tower",arch:"Arch",dome:"Observatory",wheel:"Ferris wheel"},
+  backQ:"Everything goes. You get # back, 70% of what it cost."}};
+const PK={v:1,town,crime,TASKS,CHAPTERS:[],LAND:{},OPENS:[],STARS:[],STAR_AIR:[],REWARDS,MILES:[],text,wash,ui,names,money,more,rider,faces:0};
 G.RW_PACK=PK;if(typeof module!=="undefined")module.exports=PK;
 })(typeof window!=="undefined"?window:globalThis);
