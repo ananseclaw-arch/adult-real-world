@@ -19,6 +19,9 @@ cp "$SRC"/assets/vendor/{GLTFLoader.r128.js,meshopt_decoder.js} "$A/vendor/"
 CARS="$(node -e 'console.log(require(process.argv[1]).RW_CAR_ORDER.join(" "))' "$SRC/assets/realworld/rw_sim.js")"
 for c in $CARS; do cp "$SRC/assets/cars3d/$c.glb" "$A/cars3d/"; cp "$SRC/assets/cars3d/show/$c.webp" "$A/cars3d/show/"; done
 cp "$SRC"/assets/cars3d/{traffic.glb,shadows.webp,fleet.json} "$A/cars3d/"
+# the race track (rw_track.js): what a race needs on top of the city, fetched by the phone only when the player goes there
+mkdir -p "$A/world" "$A/tracks/posters"
+node "$SRC/tools/realworld/track_files.js" | while read -r f; do cp "$SRC/$f" "$HERE/$f"; done
 REV="$(git -C "$SRC" rev-parse --short HEAD)$(git -C "$SRC" diff --quiet HEAD -- race3d.js assets || echo -dirty)"
 OWN="$(cat "$HERE"/own/*.js "$HERE"/index.html "$HERE"/app-shim.js | shasum | cut -c1-7)"
 sed -i '' -E "s/^const VERSION = \"[^\"]*\";/const VERSION = \"$REV-$OWN\";/" "$HERE/sw.js"
