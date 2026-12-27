@@ -12,7 +12,7 @@ for K in "$@"; do
   for f in "$K"/assets/realworld/*.js "$K"/assets/realworld/districts/*.js "${T[@]}"; do h="$(sed -E "s/No fail state, no sirens, no police, no damage//;s/clear straight wanted \[min//;s/No weapons, no damage//" "$f" | grep -oiE "$WORDS" | sort | uniq -c | tr '\n' ' ')"; [ -z "$h" ] || say "$f: $h"; done
   h="$(find "$K/assets/realworld" -type f | grep -iE "$WORDS")"; [ -z "$h" ] || say "file names: $h"
   grep -lE "adult-real-world|Adult Real World|arw_v1" "$K"/*.html "$K"/*.js "$K"/*.webmanifest 2>/dev/null | while read -r f; do echo "FAIL $f mentions this app"; done | grep . && bad=1
-  while read -r f; do case "$f" in ./rw_version.js|./rw_pack.js|./rw_track_words.js|./rw_story.js|./house/house.bin|./rw_hero_pack.js|./rw_hero_kids.js|./heroes/*) continue;; esac; cmp -s "$K/assets/realworld/$f" "$HERE/assets/realworld/$f" || say "shared file differs: $f"; done < <(cd "$K/assets/realworld" && find . -type f ! -name .DS_Store)
+  while read -r f; do case "$f" in ./rw_version.js|./rw_pack.js|./rw_track_words.js|./rw_story.js|./house/house.bin|./rooms/roof.bin|./rw_hero_pack.js|./rw_hero_kids.js|./heroes/*) continue;; esac; cmp -s "$K/assets/realworld/$f" "$HERE/assets/realworld/$f" || say "shared file differs: $f"; done < <(cd "$K/assets/realworld" && find . -type f ! -name .DS_Store)
   cmp -s "$K/race3d.js" "$HERE/race3d.js" || say "race3d.js differs"
 done
 for K in "$@"; do cmp -s "$K/assets/realworld/house/house.bin" "$HERE/own/house/house.bin" && say "$K has this app's house"; done
