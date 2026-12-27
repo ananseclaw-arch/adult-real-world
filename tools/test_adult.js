@@ -2,7 +2,7 @@
 const A=__dirname+"/../",D=A+"assets/realworld/",fs=require("fs"),V=require(D+"rw_version.js"),PK=require(D+"rw_pack.js"),M=require(D+"rw_map.js"),R=require(D+"rw_sim.js"),Q=require(D+"rw_quest_sim.js");
 let n=0,bad=0;const ok=(c,t,v)=>{n++;if(!c){bad++;console.log("FAIL "+t+(v===undefined?"":" :: "+JSON.stringify(v).slice(0,300)));}};
 ok(V.id==="adult"&&V.name==="Adult Real World","name");ok(V.def.dh===1&&V.def.real===true,"starts with help Some and real speeds");ok(V.leave===0&&V.resume===1,"no way out to a menu; the place is remembered");
-ok(["gps","money","bikes","night","interiors","crime","police","clubs","partner","town","dealership","track"].every(k=>V.on[k]===1)&&["cockpit"].every(k=>V.on[k]===0)&&Object.keys(V.on).length===13,"stages 1, 2 and 3 are on, the later ones are off",V.on);ok(V.fall===1,"only here a rider can come off a bike");
+ok(["gps","money","bikes","night","interiors","crime","police","clubs","partner","town","dealership","track","hero","first","guards"].every(k=>V.on[k]===1)&&["cockpit"].every(k=>V.on[k]===0)&&Object.keys(V.on).length===16,"stages 1, 2 and 3 are on, the later ones are off",V.on);ok(V.fall===1,"only here a rider can come off a bike");
 const W=R.world(M,{wash:1});Q.world(W);const q=Q.init(W);
 ok(Q.TASKS.length===17&&Q.avail(q).length===17,"17 jobs, all open from the start");ok(!W.q.stars.length&&!W.q.chap.length&&!Q.stickers({done:{},ch:0,stars:"",places:[],gd:0}).filter(s=>s.type==="chapter"||s.type==="star").length,"no stars, no chapters");
 ok(Q.next(q)===null&&Q.chapter(q)==null,"the story never asks for anything");
