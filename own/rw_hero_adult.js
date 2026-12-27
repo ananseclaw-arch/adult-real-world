@@ -4,7 +4,7 @@
 "use strict";
 const rnd=seed=>{let a=(seed|0)+0x6D2B79F5;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};};
 /* ============ the pitch: read the person, choose the answer, then say it with confidence ============ */
-const INV=[{id:"g",n:"Adjoa Mensah",care:"Growth",t:"Backs companies that move fast",face:"f12"},{id:"s",n:"Kwabena Addo",care:"Safety",t:"Never loses a client's money",face:"m22"},{id:"p",n:"Naa Quaye",care:"People",t:"Invests in teams, not slides",face:"f08"}];
+const INV=[{id:"g",n:"Adjoa Mensah",care:"Growth",t:"Backs companies that move fast",face:"f09"},{id:"s",n:"Karim Addo",care:"Safety",t:"Never loses a client's money",face:"m15"},{id:"p",n:"Naa Quaye",care:"People",t:"Invests in teams, not slides",face:"f11"}];
 /* question, then [answer, for whom] - every answer is a fair one, but only one fits the person who asked */
 const QS=[["Where do the next two years go?",["Three new cities, one each spring","g"],["Costs covered before we expand","s"],["We hire and train local teams first","p"]],
  ["Why should I trust the numbers?",["Sales doubled twice in a row","g"],["Audited, with a year of cash in reserve","s"],["The team owns shares and stands behind them","p"]],
