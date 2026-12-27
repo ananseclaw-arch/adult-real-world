@@ -6,7 +6,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; SRC="$(cd "${1:-$HERE/../gp-src}" && pwd)"
 [ -f "$SRC/race3d.js" ] && [ -f "$HERE/own/rw_version.js" ] || { echo "engine or own/ not found"; exit 1; }
-KIDS="rw_version.js rw_pack.js rw_story.js"          # each app has its own of these (or none)
+KIDS="rw_version.js rw_pack.js rw_story.js rw_hero_pack.js rw_hero_kids.js heroes"          # each app has its own of these (or none)
 for f in "$SRC"/race3d.js "$SRC"/assets/realworld/rw*.js "$HERE"/own/*.js; do node --check "$f"; done
 cp "$SRC/race3d.js" "$HERE/race3d.js"
 A="$HERE/assets"; mkdir -p "$A/realworld" "$A/cars3d/show" "$A/vendor" "$A/music"
