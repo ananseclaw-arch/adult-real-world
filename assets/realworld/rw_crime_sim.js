@@ -255,18 +255,18 @@ function copCar(C,c,me,dt,TR){const W=C.W;c.t+=dt;c.hitT=Math.max(0,(c.hitT||0)-
  if(C.pol==="chase"){const lead=clamp(d/30,0,1.2)*pv,t={x:me.x+Math.sin(me.yaw)*lead,z:me.z+Math.cos(me.yaw)*lead};
   if(pv<3.2&&d<(C.mode==="walk"?17:11)&&(sight||d<8)&&c.crew>0&&room(C)){// out they come
    c.st="park";c.t=0;getOut(C,c);return;}
-  drive(C,c,d<9&&pv<4?me:t,clamp(pv*1.12+6,13,d>60?44:38),dt,TR);}
+  drive(C,c,d<9&&pv<4?me:t,clamp(pv*1.12+6,13,d>60?58:52),dt,TR);}
  else{if(!c.goal||hyp(c.goal.x-c.x,c.goal.z-c.z)<14||c.t>14){const l=C.last||me,y=C.r()*TAU,m=20+C.r()*(50+C.hideT*3);const q=R.nearestLanePoint(W,l.x+Math.sin(y)*m,l.z+Math.cos(y)*m,{});c.goal=q?{x:q.x,z:q.z}:l;c.path=null;c.t=0;}drive(C,c,c.goal,14,dt,TR);}}
 /* a simple car: it follows the streets, goes straight for him when the way is clear, and is never left standing against a wall */
 function drive(C,c,t,vmax,dt,TR,calm){const W=C.W,dT=hyp(t.x-c.x,t.z-c.z);c.thT=(c.thT||0)-dt;if(c.thT<=0){c.thT=0.3;c.direct=dT<(calm?0:55)&&free(W,c.x,c.z,t.x,t.z,1.05);}
  let gx=t.x,gz=t.z,far=null;if(!c.direct){if(!c.path||hyp(c.px-t.x,c.pz-t.z)>26||C.t-c.pt>9){const r=Q().path(W,c.x,c.z,t.x,t.z,{hwy:1,yaw:c.yaw});c.path=r&&r.right.length>1?R.makePath(r.right):null;c.ps=0;c.px=t.x;c.pz=t.z;c.pt=C.t;}
   if(c.path){let b=c.ps,bd=1e9;for(let s=c.ps;s<c.ps+22&&s<=c.path.len;s+=1.5){const q=R.pathAt(c.path,s),d=hyp(q.x-c.x,q.z-c.z);if(d<bd){bd=d;b=s;}}c.ps=b;const la=R.pathAt(c.path,Math.min(c.path.len,b+4.5+c.v*0.42));gx=la.x;gz=la.z;const fr=R.pathAt(c.path,Math.min(c.path.len,b+9+c.v*1.25));far=[fr.x,fr.z];if(c.path.len-b<3&&!c.direct){gx=t.x;gz=t.z;}}}
- let v=vmax;const e=wrap(Math.atan2(gx-c.x,gz-c.z)-c.yaw),e2=far?Math.abs(wrap(Math.atan2(far[0]-c.x,far[1]-c.z)-c.yaw)):Math.abs(e);v=Math.min(v,6+34*Math.max(0,1-e2/0.95));if(Math.abs(e)>1.0)v=Math.min(v,5.5);
+ let v=vmax;const e=wrap(Math.atan2(gx-c.x,gz-c.z)-c.yaw),e2=far?Math.abs(wrap(Math.atan2(far[0]-c.x,far[1]-c.z)-c.yaw)):Math.abs(e);v=Math.min(v,6+Math.max(34,vmax-6)*Math.max(0,1-e2/0.95));if(Math.abs(e)>1.0)v=Math.min(v,5.5);
  // whoever is in front: other cars
  let blk=null;const s=Math.sin(c.yaw),k=Math.cos(c.yaw);for(const L of[TR?TR.cars:[],C.cars])for(const o of L){if(o===c)continue;const dx=o.x-c.x,dz=o.z-c.z;if(Math.abs(dx)>24||Math.abs(dz)>24)continue;const al=dx*s+dz*k,la=dx*k-dz*s;if(al>0&&al<5+c.v*0.75&&Math.abs(la)<2.1)if(!blk||al<blk[0])blk=[al,la,o];}
  let st=e;if(blk){st+=(blk[1]>0?-1:1)*0.42*(1-blk[0]/(6+c.v*0.75));if(blk[0]<7)v=Math.min(v,Math.max(3.5,Math.abs(blk[2].v||0)+1));}
  if(c.revT>0){c.revT-=dt;c.v+=clamp(-4.5-c.v,-14*dt,14*dt);c.yaw=wrap(c.yaw-clamp(e*2,-0.9,0.9)*dt);}
- else{c.v+=clamp(v-c.v,-13*dt,(calm?2.6:6.6)*dt);c.yaw=wrap(c.yaw+clamp(st*3.4,-1,1)*Math.min(1.5,Math.abs(c.v)/4.4,11/Math.max(3,Math.abs(c.v)))*dt);}
+ else{c.v+=clamp(v-c.v,-13*dt,(calm?2.6:9)*dt);c.yaw=wrap(c.yaw+clamp(st*3.4,-1,1)*Math.min(1.5,Math.abs(c.v)/4.4,11/Math.max(3,Math.abs(c.v)))*dt);}
  let nx=c.x+Math.sin(c.yaw)*c.v*dt,nz=c.z+Math.cos(c.yaw)*c.v*dt,px=0,pz=0;for(const m of[1.4,-1.4]){const o=R.pushOut(W,nx+Math.sin(c.yaw)*m+px,nz+Math.cos(c.yaw)*m+pz,0.93);px+=o.px;pz+=o.pz;}
  if(px||pz){const l=hyp(px,pz),into=-(Math.sin(c.yaw)*px+Math.cos(c.yaw)*pz)/l*Math.sign(c.v||1);if(into>0)c.v*=1-into*Math.min(1,dt*18);nx+=px;nz+=pz;}
  // cars do not go through each other (gently: the slower one is not thrown away)

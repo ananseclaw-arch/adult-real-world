@@ -4,7 +4,7 @@
    on    = features. 1 = on, 0 = not built yet; code asks RW.on("police"). Where each one plugs in: SWITCHES.md.
    fall  = 1: a hard crash on a motorcycle throws the rider off (he gets up again). Without it the bike just stops upright.
    files = extra code only this version has, loaded last. Put it in own/, never in the shared engine.
-   drift = the DRIFT button, its marks and score, and the drift lot on 6 East Avenue (job 1227-1931). 0 = Space brakes again and the lot is grass.
+   drift = drifting (fast + a quick turn, job 1229-0928), tyre marks, score, and the drift lot on 6 East Avenue. 0 = grip only and the lot is grass.
    track = the race track (job 1225-1516): the four rw_track files, always at the end of files. 0 = the corner by the stadium stays empty and the racing game is never opened from the city.
    crime = weapons, fights and robberies; police = the wanted level and the chases. police needs crime. Both 0 = the city of stage 1.
    hero  = characters (job 1226-1724): who you play, goals, the Me button. first = the first steps for a new player. guards = security guards. Each 0 = as before it.
