@@ -107,7 +107,7 @@ const safeAt=K.safeAt=(C,x,z)=>C.safe.some(s=>hyp(x-s[0],z-s[1])<s[2]);
 
 /* ================= crime and stars ================= */
 /* [the least number of stars it is worth, what it adds on top, the most it can ever lead to]. Bad driving alone never brings the tactical team. */
-const CRIME=K.CRIME={punch:[1,0.2],ko:[1.4,0.4],fire:[1.3,0.1],shoot:[2.2,0.4],drop:[2.4,0.6],hitrun:[1.5,0.5],cophit:[2.3,0.4],copshot:[3,0.5],copdown:[3.4,0.6],ram:[2,0.2,3.9],rob:[2.3,0.5],bank:[4.2,0.3],crash:[0,0.42,3.9],wreck:[0,0.25,3.9],speed:[0,0.16,2.9],red:[0,0.12,1.9]};
+const CRIME=K.CRIME={punch:[1,0.2],ko:[1.4,0.4],fire:[1.3,0.1],shoot:[2.2,0.4],drop:[2.4,0.6],hitrun:[1.5,0.5],cophit:[2.3,0.4],copshot:[3,0.5],copdown:[3.4,0.6],ram:[2,0.2,3.9],rob:[2.3,0.5],bank:[4.2,0.3],crash:[0,0.42,3.9],wreck:[0,0.25,3.9],speed:[0,0.16,2.9],red:[0,0.12,1.9],take:[1,0.3,1.9],takecop:[2.2,0.4,2.9]};
 const addHeat=K.addHeat=function(C,k){const c=CRIME[k];if(!c)return;C.heat=Math.max(C.heat,Math.min(c[2]||5.9,Math.max(C.heat+c[1],c[0])));const l=C.heat<1?0:Math.min(5,Math.floor(C.heat));if(l>C.level){const was=C.level;C.level=l;if(!was){C.pol="chase";C.seenT=C.t;C.hideT=0;C.spawnT=Math.max(C.spawnT,3+C.r()*3);C.last=C.me?{x:C.me.x,z:C.me.z}:null;}emit(C,{k:"stars",n:l,was});}};
 /* something happened: an officer who sees it reacts at once; otherwise somebody has to phone it in */
 const crime=K.crime=function(C,k,x,z){if(C.over)return;const cop=C.A.some(a=>a.role==="cop"&&a.hp>0&&hyp(a.x-x,a.z-z)<60&&sees(C.W,a.x,a.z,x,z))||C.cars.some(c=>!c.dead&&hyp(c.x-x,c.z-z)<70&&sees(C.W,c.x,c.z,x,z));
@@ -122,6 +122,9 @@ function clearHeat(C){C.came=false;C.heat=0;C.level=0;C.pol="none";C.pend.length
 const TRAIT=p=>{const h=Math.abs(Math.sin((p.id||1)*12.9898)*43758.5453)%1;return h<0.17?"fight":h<0.42?"call":h<0.68?"hide":"run";};K.trait=TRAIT;
 function take(C,PD,p){const i=PD.list.indexOf(p);if(i<0)return null;if(G.RWF||node)(G.RWF||require("./rw_folk.js")).drop(PD,p);const a=Object.assign(p,{role:"civ",hp:60,max:60,st0:p.st,st:"flee",t:0,v:0,real:0,sit:0,act:"idle",dodge:0,bench:null,mate:0,goal:null,link:null,cross:null,trait:TRAIT(p),cool:0,down:0,lie:0,off:0,src:{x:p.x,z:p.z}});C.A.push(a);return a;}
 function giveBack(C,PD,a){const i=C.A.indexOf(a);if(i>=0)C.A.splice(i,1);a.st="walk";a.act="idle";a.lie=0;a.dodge=0;a.hands=0;a.fist=0;a.stuck=0;a.think=20;a.v=0;a.cross=a.link=null;PD.list.push(a);C.stats.back++;}
+/* for rw_take_sim.js: somebody who has just got out of his car joins the ones who hurry away; is an officer watching this place; more stars; the crew leaves a police car */
+K.join=take;K.heat=addHeat;K.cops=(C,x,z)=>C.A.some(a=>a.role==="cop"&&a.hp>0&&hyp(a.x-x,a.z-z)<60&&sees(C.W,a.x,a.z,x,z))||C.cars.some(c=>!c.dead&&hyp(c.x-x,c.z-z)<70&&sees(C.W,c.x,c.z,x,z));
+K.empty=function(C,c,TR){const i=C.cars.indexOf(c);if(i<0)return false;let n=0;const s=Math.sin(c.yaw),k=Math.cos(c.yaw);for(;n<2&&c.crew>0;n++){const m=n?-1.5:1.5;officer(C,c.x+k*m,c.z-s*m,c.yaw,c);c.crew--;}C.cars.splice(i,1);if(TR&&TR.yield===c)TR.yield=null;return n;};
 /* noise or a threat at (x,z): everybody within r reacts in his own way */
 const scare=K.scare=function(C,PD,x,z,r,hard){let n=0;if(!PD)return;const cap=16;for(const p of PD.list.slice()){if(C.A.filter(a=>a.role==="civ").length>=cap)break;const d=hyp(p.x-x,p.z-z);if(d>r||p.role)continue;if(d>12&&!hard&&!sees(C.W,p.x,p.z,x,z))continue;const a=take(C,PD,p);if(!a)continue;n++;a.src={x,z};a.st=a.trait==="fight"&&!hard&&d<9?"fight":a.trait==="call"?"call":a.trait==="hide"?"hide":"flee";}
  for(const a of C.A)if((a.role==="civ")&&a.hp>0&&hyp(a.x-x,a.z-z)<r){a.src={x,z};a.t=Math.min(a.t,2);if(a.st==="hands"&&hard)a.st="flee";}return n;};
