@@ -107,7 +107,7 @@ const safeAt=K.safeAt=(C,x,z)=>C.safe.some(s=>hyp(x-s[0],z-s[1])<s[2]);
 
 /* ================= crime and stars ================= */
 /* [the least number of stars it is worth, what it adds on top, the most it can ever lead to]. Bad driving alone never brings the tactical team. */
-const CRIME=K.CRIME={punch:[1,0.2],ko:[1.4,0.4],fire:[1.3,0.1],shoot:[2.2,0.4],drop:[2.4,0.6],hitrun:[1.5,0.5],cophit:[2.3,0.4],copshot:[3,0.5],copdown:[3.4,0.6],ram:[2,0.2,3.9],rob:[2.3,0.5],bank:[4.2,0.3],crash:[0,0.42,3.9],wreck:[0,0.25,3.9],speed:[0,0.16,2.9],red:[0,0.12,1.9]};
+const CRIME=K.CRIME={punch:[1,0.2],ko:[1.4,0.4],fire:[1.3,0.1],shoot:[2.2,0.4],drop:[2.4,0.6],hitrun:[1.5,0.5],cophit:[2.3,0.4],copshot:[3,0.5],copdown:[3.4,0.6],ram:[2,0.2,3.9],rob:[2.3,0.5],bank:[4.2,0.3],crash:[0,0.42,3.9],wreck:[0,0.25,3.9],speed:[0,0.16,2.9],red:[0,0.12,1.9],take:[1,0.3,1.9],takecop:[2.2,0.4,2.9]};
 const addHeat=K.addHeat=function(C,k){const c=CRIME[k];if(!c)return;C.heat=Math.max(C.heat,Math.min(c[2]||5.9,Math.max(C.heat+c[1],c[0])));const l=C.heat<1?0:Math.min(5,Math.floor(C.heat));if(l>C.level){const was=C.level;C.level=l;if(!was){C.pol="chase";C.seenT=C.t;C.hideT=0;C.spawnT=Math.max(C.spawnT,3+C.r()*3);C.last=C.me?{x:C.me.x,z:C.me.z}:null;}emit(C,{k:"stars",n:l,was});}};
 /* something happened: an officer who sees it reacts at once; otherwise somebody has to phone it in */
 const crime=K.crime=function(C,k,x,z){if(C.over)return;const cop=C.A.some(a=>a.role==="cop"&&a.hp>0&&hyp(a.x-x,a.z-z)<60&&sees(C.W,a.x,a.z,x,z))||C.cars.some(c=>!c.dead&&hyp(c.x-x,c.z-z)<70&&sees(C.W,c.x,c.z,x,z));
@@ -122,6 +122,9 @@ function clearHeat(C){C.came=false;C.heat=0;C.level=0;C.pol="none";C.pend.length
 const TRAIT=p=>{const h=Math.abs(Math.sin((p.id||1)*12.9898)*43758.5453)%1;return h<0.17?"fight":h<0.42?"call":h<0.68?"hide":"run";};K.trait=TRAIT;
 function take(C,PD,p){const i=PD.list.indexOf(p);if(i<0)return null;if(G.RWF||node)(G.RWF||require("./rw_folk.js")).drop(PD,p);const a=Object.assign(p,{role:"civ",hp:60,max:60,st0:p.st,st:"flee",t:0,v:0,real:0,sit:0,act:"idle",dodge:0,bench:null,mate:0,goal:null,link:null,cross:null,trait:TRAIT(p),cool:0,down:0,lie:0,off:0,src:{x:p.x,z:p.z}});C.A.push(a);return a;}
 function giveBack(C,PD,a){const i=C.A.indexOf(a);if(i>=0)C.A.splice(i,1);a.st="walk";a.act="idle";a.lie=0;a.dodge=0;a.hands=0;a.fist=0;a.stuck=0;a.think=20;a.v=0;a.cross=a.link=null;PD.list.push(a);C.stats.back++;}
+/* for rw_take_sim.js: somebody who has just got out of his car joins the ones who hurry away; is an officer watching this place; more stars; the crew leaves a police car */
+K.join=take;K.heat=addHeat;K.cops=(C,x,z)=>C.A.some(a=>a.role==="cop"&&a.hp>0&&hyp(a.x-x,a.z-z)<60&&sees(C.W,a.x,a.z,x,z))||C.cars.some(c=>!c.dead&&hyp(c.x-x,c.z-z)<70&&sees(C.W,c.x,c.z,x,z));
+K.empty=function(C,c,TR){const i=C.cars.indexOf(c);if(i<0)return false;let n=0;const s=Math.sin(c.yaw),k=Math.cos(c.yaw);for(;n<2&&c.crew>0;n++){const m=n?-1.5:1.5;officer(C,c.x+k*m,c.z-s*m,c.yaw,c);c.crew--;}C.cars.splice(i,1);if(TR&&TR.yield===c)TR.yield=null;return n;};
 /* noise or a threat at (x,z): everybody within r reacts in his own way */
 const scare=K.scare=function(C,PD,x,z,r,hard){let n=0;if(!PD)return;const cap=16;for(const p of PD.list.slice()){if(C.A.filter(a=>a.role==="civ").length>=cap)break;const d=hyp(p.x-x,p.z-z);if(d>r||p.role)continue;if(d>12&&!hard&&!sees(C.W,p.x,p.z,x,z))continue;const a=take(C,PD,p);if(!a)continue;n++;a.src={x,z};a.st=a.trait==="fight"&&!hard&&d<9?"fight":a.trait==="call"?"call":a.trait==="hide"?"hide":"flee";}
  for(const a of C.A)if((a.role==="civ")&&a.hp>0&&hyp(a.x-x,a.z-z)<r){a.src={x,z};a.t=Math.min(a.t,2);if(a.st==="hands"&&hard)a.st="flee";}return n;};
@@ -255,18 +258,18 @@ function copCar(C,c,me,dt,TR){const W=C.W;c.t+=dt;c.hitT=Math.max(0,(c.hitT||0)-
  if(C.pol==="chase"){const lead=clamp(d/30,0,1.2)*pv,t={x:me.x+Math.sin(me.yaw)*lead,z:me.z+Math.cos(me.yaw)*lead};
   if(pv<3.2&&d<(C.mode==="walk"?17:11)&&(sight||d<8)&&c.crew>0&&room(C)){// out they come
    c.st="park";c.t=0;getOut(C,c);return;}
-  drive(C,c,d<9&&pv<4?me:t,clamp(pv*1.12+6,13,d>60?44:38),dt,TR);}
+  drive(C,c,d<9&&pv<4?me:t,clamp(pv*1.12+6,13,d>60?72:64)/* 160 and 143 mph: quicker than before, still slower than he can go (job 1229-1518) */,dt,TR);}
  else{if(!c.goal||hyp(c.goal.x-c.x,c.goal.z-c.z)<14||c.t>14){const l=C.last||me,y=C.r()*TAU,m=20+C.r()*(50+C.hideT*3);const q=R.nearestLanePoint(W,l.x+Math.sin(y)*m,l.z+Math.cos(y)*m,{});c.goal=q?{x:q.x,z:q.z}:l;c.path=null;c.t=0;}drive(C,c,c.goal,14,dt,TR);}}
 /* a simple car: it follows the streets, goes straight for him when the way is clear, and is never left standing against a wall */
 function drive(C,c,t,vmax,dt,TR,calm){const W=C.W,dT=hyp(t.x-c.x,t.z-c.z);c.thT=(c.thT||0)-dt;if(c.thT<=0){c.thT=0.3;c.direct=dT<(calm?0:55)&&free(W,c.x,c.z,t.x,t.z,1.05);}
  let gx=t.x,gz=t.z,far=null;if(!c.direct){if(!c.path||hyp(c.px-t.x,c.pz-t.z)>26||C.t-c.pt>9){const r=Q().path(W,c.x,c.z,t.x,t.z,{hwy:1,yaw:c.yaw});c.path=r&&r.right.length>1?R.makePath(r.right):null;c.ps=0;c.px=t.x;c.pz=t.z;c.pt=C.t;}
   if(c.path){let b=c.ps,bd=1e9;for(let s=c.ps;s<c.ps+22&&s<=c.path.len;s+=1.5){const q=R.pathAt(c.path,s),d=hyp(q.x-c.x,q.z-c.z);if(d<bd){bd=d;b=s;}}c.ps=b;const la=R.pathAt(c.path,Math.min(c.path.len,b+4.5+c.v*0.42));gx=la.x;gz=la.z;const fr=R.pathAt(c.path,Math.min(c.path.len,b+9+c.v*1.25));far=[fr.x,fr.z];if(c.path.len-b<3&&!c.direct){gx=t.x;gz=t.z;}}}
- let v=vmax;const e=wrap(Math.atan2(gx-c.x,gz-c.z)-c.yaw),e2=far?Math.abs(wrap(Math.atan2(far[0]-c.x,far[1]-c.z)-c.yaw)):Math.abs(e);v=Math.min(v,6+34*Math.max(0,1-e2/0.95));if(Math.abs(e)>1.0)v=Math.min(v,5.5);
+ let v=vmax;const e=wrap(Math.atan2(gx-c.x,gz-c.z)-c.yaw),e2=far?Math.abs(wrap(Math.atan2(far[0]-c.x,far[1]-c.z)-c.yaw)):Math.abs(e);v=Math.min(v,6+Math.max(34,vmax-6)*Math.max(0,1-e2/0.95));if(Math.abs(e)>1.0)v=Math.min(v,5.5);
  // whoever is in front: other cars
  let blk=null;const s=Math.sin(c.yaw),k=Math.cos(c.yaw);for(const L of[TR?TR.cars:[],C.cars])for(const o of L){if(o===c)continue;const dx=o.x-c.x,dz=o.z-c.z;if(Math.abs(dx)>24||Math.abs(dz)>24)continue;const al=dx*s+dz*k,la=dx*k-dz*s;if(al>0&&al<5+c.v*0.75&&Math.abs(la)<2.1)if(!blk||al<blk[0])blk=[al,la,o];}
  let st=e;if(blk){st+=(blk[1]>0?-1:1)*0.42*(1-blk[0]/(6+c.v*0.75));if(blk[0]<7)v=Math.min(v,Math.max(3.5,Math.abs(blk[2].v||0)+1));}
  if(c.revT>0){c.revT-=dt;c.v+=clamp(-4.5-c.v,-14*dt,14*dt);c.yaw=wrap(c.yaw-clamp(e*2,-0.9,0.9)*dt);}
- else{c.v+=clamp(v-c.v,-13*dt,(calm?2.6:6.6)*dt);c.yaw=wrap(c.yaw+clamp(st*3.4,-1,1)*Math.min(1.5,Math.abs(c.v)/4.4,11/Math.max(3,Math.abs(c.v)))*dt);}
+ else{c.v+=clamp(v-c.v,-13*dt,(calm?2.6:12)*dt);c.yaw=wrap(c.yaw+clamp(st*3.4,-1,1)*Math.min(1.5,Math.abs(c.v)/4.4,11/Math.max(3,Math.abs(c.v)))*dt);}
  let nx=c.x+Math.sin(c.yaw)*c.v*dt,nz=c.z+Math.cos(c.yaw)*c.v*dt,px=0,pz=0;for(const m of[1.4,-1.4]){const o=R.pushOut(W,nx+Math.sin(c.yaw)*m+px,nz+Math.cos(c.yaw)*m+pz,0.93);px+=o.px;pz+=o.pz;}
  if(px||pz){const l=hyp(px,pz),into=-(Math.sin(c.yaw)*px+Math.cos(c.yaw)*pz)/l*Math.sign(c.v||1);if(into>0)c.v*=1-into*Math.min(1,dt*18);nx+=px;nz+=pz;}
  // cars do not go through each other (gently: the slower one is not thrown away)
