@@ -19,6 +19,7 @@ cp "$SRC"/assets/vendor/{GLTFLoader.r128.js,meshopt_decoder.js} "$A/vendor/"
 CARS="$(node -e 'console.log(require(process.argv[1]).RW_CAR_ORDER.join(" "))' "$SRC/assets/realworld/rw_sim.js")"
 for c in $CARS; do cp "$SRC/assets/cars3d/$c.glb" "$A/cars3d/"; cp "$SRC/assets/cars3d/show/$c.webp" "$A/cars3d/show/"; done
 cp "$SRC"/assets/cars3d/{traffic.glb,shadows.webp,fleet.json} "$A/cars3d/"
+cp "$SRC/assets/cars3d/breeze.glb" "$A/cars3d/"   # the open-top roadster of this app (own/rw_breeze.js); its garage picture is own/art/breeze.webp
 # the race track (rw_track.js): what a race needs on top of the city, fetched by the phone only when the player goes there
 mkdir -p "$A/world" "$A/tracks/posters"
 node "$SRC/tools/realworld/track_files.js" | while read -r f; do cp "$SRC/$f" "$HERE/$f"; done

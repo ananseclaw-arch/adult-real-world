@@ -41,7 +41,7 @@ const ui={coach:["Hold Drive and turn the wheel.","Tap Map to pick a place to go
 const names={"The Wise Lion":"The Lion","Wise Lion Park":"Lake Park","the Wise Lion":"the lion statue","Wise Lion":"Lion statue"};
 /* money (job 1224-2139): only in the game. Fixed pay, fixed prices, no real payments, no random prizes. */
 const money={unit:"",sign:"$",start:5000,star:150,pay:{taxi:450,delivery:400,rescue:600,parking:250,trial:500,other:300},
- free:["falcon","kente","cruiser"],ride:{sport:4200,shogun:9000,formula:16000,tide:18000,ember:20000},home:{plants:250,art:600,scope:700,gym:1200,arcade:1500,tank:1800,tub:3200,piano:4800},
+ free:["falcon","kente","cruiser"],/* breeze: the open-top roadster (rw_breeze.js), his from the start, old saves included */ride:{sport:4200,shogun:9000,formula:16000,tide:18000,ember:20000},home:{plants:250,art:600,scope:700,gym:1200,arcade:1500,tank:1800,tub:3200,piano:4800},
  paints:[{id:"midnight",name:"Midnight blue",val:"#12233f",cost:500},{id:"bordeaux",name:"Bordeaux",val:"#5a1420",cost:500},{id:"forest",name:"Forest green",val:"#173a2a",cost:500},{id:"sand",name:"Desert sand",val:"#b59c78",cost:650},{id:"signal",name:"Signal orange",val:"#d9560f",cost:650},{id:"silver",name:"Liquid silver",val:"#a9afb5",cost:900}]};
 const more={words:{home:"Home",homeLine:"Your house, through the gate on 6 East Avenue.",showroom:"Car dealership",showLine:"Cars and motorcycles on 6 East Avenue."},kinds:{showroom:"Car dealership"},slept:"Saved. Good morning."};
 const rider={helmet:{cruiser:"#ddd3bd",sport:"#15171c"},suit:{cruiser:"#2a1d16",sport:"#17181c"},pants:{cruiser:"#26364d",sport:"#17181c"}};
